@@ -1,0 +1,45 @@
+# projeto-1-
+const listaDeProdutos = [
+    "Nike Air Max", "Nike Revolution", "Nike Dunk Low", "Nike Air Force", "Nike Jordan",
+    "Nike Pegasus", "Nike Vomero", "Nike Mercurial", "Nike Phantom", "Nike Metcon"
+];
+
+const precos = [
+    899.90, 399.90, 749.90, 799.90, 1299.90,
+    699.90, 849.90, 599.90, 549.90, 649.90
+];
+
+function mostrarEstoque(listaDeProdutos, precos) {
+    console.log("\n--- ESTOQUE NIKE ---"); 
+
+    for (let i = 0; i < listaDeProdutos.length; i++){
+        console.log(i + " - " + listaDeProdutos[i] + " - R$ " + precos[i].toFixed(2));
+    }
+
+    console.log("---------------------\n");
+}
+
+function adicionarProduto(listaDeProdutos, precos, nome, preco) {
+    listaDeProdutos.push(nome);
+    precos.push(preco);
+
+    console.log("  Produto adicionado: " + nome + " - R$ " + preco.toFixed(2));
+}
+
+function removerProduto(listaDeProdutos, precos, indice) {
+    if (indice < listaDeProdutos.length) {
+        console.log("  Produto removido: " + listaDeProdutos[indice] + " - R$ " + precos[indice].toFixed(2));
+
+        listaDeProdutos.splice(indice, 1);
+        precos.splice(indice, 1);
+    } else {
+        console.log("⚠️ Índice inválido!");
+    }
+}
+
+// Execução das funções
+mostrarEstoque(listaDeProdutos, precos);
+adicionarProduto(listaDeProdutos, precos, "Nike Shox", 450.00);
+mostrarEstoque(listaDeProdutos, precos);
+removerProduto(listaDeProdutos, precos, 2);
+mostrarEstoque(listaDeProdutos, precos);
